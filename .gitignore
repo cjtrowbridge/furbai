@@ -1,0 +1,11 @@
+.agentic-pipelines/
+api.yaml
+state/
+artifacts/
+threads/
+failures/
+runs/
+reports/
+*.rejected.*
+__pycache__/
+*.pyc

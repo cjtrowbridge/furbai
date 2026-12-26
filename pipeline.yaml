@@ -1,0 +1,6 @@
+# Furbai host contract, read by scripts/pipeline.py
+pipeline: build-deploy
+mode: bootstrap
+targets:
+  orange-pi: Orange Pi Zero 3W daemon
+  esp32: ESP32 runtime firmware

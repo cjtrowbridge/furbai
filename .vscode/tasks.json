@@ -1,0 +1,48 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Furbai: Build and deploy (bootstrap)",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "scripts/pipeline.sh",
+        "build-deploy"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Furbai: Set up prerequisites",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "scripts/pipeline.sh",
+        "setup"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Furbai: Check prerequisites",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "scripts/pipeline.sh",
+        "check"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
