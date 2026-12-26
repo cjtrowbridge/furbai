@@ -1,0 +1,18 @@
+# Related projects and source dependencies
+
+The comparison distinguishes physical wiring, intended circuit design and observed behavior. The shorthand below identifies sources in the [contact comparison](pinout-comparison.md).
+
+| Source | Contribution | Limits and dependencies |
+| --- | --- | --- |
+| A · [Arduino conversion on Instructables](https://www.instructables.com/Control-a-Furby-with-Arduino-or-other-microcontrol/) and [republication](https://duino4projects.com/control-furby-arduino-microcontroller/) | Step 2 describes board orientation and contacts. The build removes both daughterboards. | One account. The contact text used here came from the republication. It cannot establish retained speech behavior. |
+| B · [Chris Brown’s 1999 schematic](https://juanitahydabrek.com/furby/docs/schematics/furby.pdf) | Reverse engineering of PCB 415310-01 v1.1. Shows the processor, EEPROM, supply network and motor stage. | Some motor labels carry question marks. The drawing covers a particular unit. |
+| H · [Juanita Heidebrecht’s redraw and modifications](https://juanitahydabrek.com/furby/docs/schematics/Furby_Remade.pdf) | Separates circuits into sheets, with processor connections on sheet 5 and replacement circuitry on sheet 6. | Credits Brown. Useful for tracing circuits, not a second independent observation of the stock board. |
+| S · [Spirit Board](https://github.com/Julespeak/the-spirit-board) · [PCB](https://github.com/Julespeak/the-spirit-board/blob/main/hardware/the-spirit-board.kicad_pcb) · [schematic](https://github.com/Julespeak/the-spirit-board/blob/main/hardware/the-spirit-board.kicad_sch) | ESP32-C6 interposer. Its U1 footprint exposes the actual pad names and explicitly unconnected nets. | Credits the Arduino photos and earlier schematic. Its layout documents design choices, including omitted functions. |
+| [Spirit soundcard specification](https://github.com/Julespeak/the-spirit-board/blob/main/docs/soundcard_spec.md) | Describes data widths, control directions, timing and playback sequences. | Same project as S. Section 6 leaves parts of the payload unresolved. |
+| [FurPy v2](https://github.com/gsswrk/furpy-v2) | Replacement mainboard with a Raspberry Pi, new motor driver, optical feedback and digital audio. | Pi BCM assignments apply to the replacement. The README distinguishes subsystem tests from the planned software stack. |
+| [Planet-Laterna Furby Modification](https://github.com/Planet-Laterna/Furby-Modification) | Arduino serial commands for mouth and eye control. Useful precedent for a host/controller split. | Uses the Arduino conversion and [amurison718’s control tutorial](https://www.hackster.io/amurison718/furby-hacked-hot-wired-and-channeling-cartman-2de255). Reports Mega/Uno tests, proposes ESP32 support, and lists speech and touch reactions as future work. No matching donor revision established. |
+| [BlueSyncLine firmware study](https://bluesyncline.gitlab.io/furby/index.html) | Connects stock firmware behavior to sensors, the speech processor and IR transmission. | Analysis of the main CPU listing. It does not include the TI firmware or establish pad orientation. |
+
+See the [revision-pinned implementation analysis](findings.md) for the code and schematic references behind the recommendation.
+
+For reproducibility, the inspected S PCB has Git blob ID `662e613a488e91665f04b3077252635930b1159f`. The SHA-256 digests of B and H respectively are `b20fab17c2cb0e9e95c9889320daf38bd5d8cc41641bba00c85a07369f2e2149` and `bff1a4cea9848516e7d7496dc24b3c2df1fd1b24e74e968f719d86772583cc5c`. Recheck changed sources before carrying claims forward.

@@ -4,7 +4,7 @@ A 1998 Furby with a local AI brain, its original mechanical expressions, and a p
 
 The goal is a companion that can hold a conversation, remember its household, and react to touch and movement even while it’s thinking. We want to keep the original Furby voice for everyday reactions and give it a richer speaking voice for longer conversations.
 
-This repository currently describes the design. The hardware interfaces, speech pipeline, and on-device performance still need bench testing.
+The [project roadmap](ROADMAP.md) tracks progress from the original hardware survey through autonomous operation. The hardware interfaces, speech pipeline, and on-device performance still need bench testing.
 
 ## Build and deployment bootstrap
 
@@ -62,46 +62,13 @@ For the first prototype, keep a small local catalogue of objects, names, and sha
 
 A touch should get an immediate physical response, even during a long inference. A spoken question can take a slower path through recognition, memory, dialogue and speech. Keeping these paths separate lets us change models without rewriting the motor controller.
 
+The Orange Pi Zero 3W would handle conversation and memory. We want to use an ESP32 as a USB-C peripheral for responsive movement and sensor feedback. Our aim is to keep as much of the original Furby as practical, including its distinctive voice.
 
-The proposed retrofit replaces the SunPlus SPC81A controller with an Orange Pi Zero 3W and an ESP32. The Orange Pi decides what to say and do. The ESP32 handles timing, physical feedback, and immediate reactions.
+## How should the ESP32 connect?
 
-## Original Furby hardware
+The [comparative findings and sources](research/findings.md) favor testing a removable controller harness while preserving the original mainboard and speech hardware. The next step is to observe an intact Furby and identify its board revision. No FurbAI pinout has been validated.
 
-The [original firmware analysis](https://bluesyncline.gitlab.io/furby/index.html) describes a SunPlus SPC81A running the behavior logic and a TI50C04 handling speech and infrared transmission. We want to retain the TI board, speaker, switches, optical feedback and motor driver. A single motor turns a cam that coordinates the eyes, ears, beak and body. A gesture is a trip to a reachable cam position.
-
-## ESP32 integration and wiring
-
-### ESP32 USB-C peripheral
-
-Use the Orange Pi as USB host and the ESP32 as a USB serial device over a data-capable USB-C connection. An existing classic ESP32 development board can use its USB-to-UART bridge. An [ESP32-S3 with native USB](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/usb-serial-jtag-console.html) can expose a CDC-ACM serial port directly.
-
-The Pi sends speech frames and movement requests. The ESP32 reports sensor events, motor position, and faults. Its firmware will handle the motor driver, cam encoder, home switch, touch and feeding switches, tilt, light, infrared, and the TI50C04 speech interface.
-
-```text
-Orange Pi Zero 3W · Linux, local models, memory
-          ↕ USB-C serial · commands down, events up
-ESP32 · timing, feedback, motor timeout
-          ↕ signal conditioning and level translation
-SPC81A footprint on the original mainboard
-          ├── motor driver → motor → cam
-          ├── gear illumination, rotation pulses and home switch
-          ├── touch, tilt, light, sound and IR receiver
-          └── serial bus → EEPROM and TI speech / IR board
-```
-
-**Start with the [wiring guide](hardware/esp32/wiring.md) and [pin worksheet](hardware/original/pinout.csv).** The [published pinout](https://duino4projects.com/control-furby-arduino-microcontroller/) suggests these groups at the CPU footprint. Confirm orientation, voltage, and direction on your board before connecting anything. Contact numbers below are independent of ESP32 GPIO numbers.
-
-| CPU contacts | Proposed connection |
-| --- | --- |
-| 02, 19–21 | Feed, reset, tummy and back inputs |
-| 03–06 | Reverse, forward, gear illumination and power control through suitable drivers |
-| 07–10, 13 | Sound, light, inversion, tilt and IR receive inputs |
-| 11–12, 14–18 | EEPROM selection, serial bus and unresolved speech links |
-| 22–23 | Gear pulse counter and cam home input |
-| 24–25 | Verify ground at 24. Keep supply 25 isolated from GPIO and USB power. |
-| 01 | Unidentified, leave open |
-
-The first useful prototype is a USB-controlled Furby that reports a tongue press and returns its cam to a known position. It should work from a laptop with no AI services running. A removable ESP32 daughterboard could eventually replace the test harness and let owners reinstall the original CPU.
+Start with the [comparative hardware research](research/README.md) and [source catalogue](research/related-projects.md). Before publishing a wiring guide, we need to reconcile the external reports with observations on an identified Furby and test a reversible prototype.
 
 ## Orange Pi Zero 3W and local inference
 
@@ -129,7 +96,7 @@ Apparat’s Linux voice prompts in `internal/adapters/gui/action_screen.go` use 
 
 | Voice path | How it would work |
 | --- | --- |
-| Original Furby | Encode generated audio as compatible LPC frames, stream them over USB to the ESP32, and play them through the TI50C04. Validate the chip protocol and resulting timbre first. |
+| Original Furby | Explore which sounds the original hardware can produce. [Playing a known sound and generating new speech](research/speech-protocols.md) are separate research goals. |
 | Synthetic | Play eSpeak NG through a separate digital audio output and amplifier for crisp, mechanical announcements. |
 | Neural | Stream a local neural voice through the same modern audio path for longer dialogue, storytelling, or an account of a recovered relic. |
 
@@ -147,9 +114,7 @@ Keep a local catalogue of objects and their owners alongside the character’s i
 
 ## Power management and thermals
 
-An optional UPS daughterboard would provide rechargeable power, uninterrupted operation while plugging and unplugging USB-C, battery telemetry, and enough warning for Linux to shut down cleanly. Size the supply for the Pi’s 5 V / 3 A input requirement plus peripherals. Measure motor startup and stall current separately and isolate motor transients from the logic supply. Verify the power path prevents backfeeding through USB.
-
-If the UPS supports switched power and an external wake input, the ESP32 could stay awake while the Pi is off and wake it when someone pets the Furby.
+An optional UPS daughterboard would provide rechargeable power, uninterrupted operation while plugging and unplugging USB-C, battery telemetry, and enough warning for Linux to shut down cleanly. The power design depends on measurements of the complete system during motion, inference, charging and shutdown.
 
 Use the [UPS evaluation notes](hardware/power/README.md) to compare candidates under simultaneous motor and inference loads.
 
@@ -157,31 +122,27 @@ Use the [UPS evaluation notes](hardware/power/README.md) to compare candidates u
 
 Fit the boards, microphone, battery and USB cable around the original mechanism. Check the [enclosure clearances](hardware/mechanical/README.md) through a full cam cycle and repeat sustained inference tests with the fur installed.
 
-## Open research questions
+### Robotic arm and LEGO Technic baseplate
 
-- Which board revisions share the published CPU footprint and signal levels?
-- Can the TI board speak a newly encoded phrase while preserving the familiar voice?
-- Which resident models give the quickest useful reply within the closed shell’s thermal limits? Can NPU or GPU offload improve on the CPU baseline?
-- How long can a rechargeable build run through a typical mix of sleep, motion and conversation?
+We plan to **3D-print a removable baseplate that lets FurbAI take the place of a robotic arm’s hand**. The arm could turn FurbAI toward a speaker, lean in to inspect an object, or draw back slightly while the original mechanism handles facial expressions.
 
-## Prototype roadmap
+The [Technic wrist mount design notes](hardware/mechanical/technic-baseplate.md) cover bracing, pin fit, retention and testing. The first prototype will use the arm’s existing joints for small movements and keep the baseplate rigid.
 
-1. Verify the original board’s pinout, logic levels, motor feedback, and speech bus.
-2. Demonstrate one touch event and one controlled movement over USB serial.
-3. Test custom speech on the TI50C04 and establish an independent digital audio path.
-4. Benchmark a full offline conversation with the speech and language models resident.
-5. Give the Furby one object to remember. Ask about it again after a reboot.
-6. Test power, heat, and mechanical clearance inside the enclosure.
+## Development roadmap
+
+The [canonical roadmap](ROADMAP.md) tracks eight milestones, their dependencies and the evidence needed to complete each one. Start with the [original Furby teardown](roadmap/01-teardown.md) while the stock controller is intact. [Orange Pi benchmarking](roadmap/05-inference.md) can proceed independently.
 
 ## Repository guide
 
 | Location | Contents |
 | --- | --- |
+| [Milestones](ROADMAP.md) and [bill of materials](hardware/bom.md) | Development sequence, open questions and parts inventory |
+| [Character brief](docs/personality.md) | Loyalties, voice and memory conventions |
 | [Original hardware](hardware/original/README.md) | Measurement template and conventions for photographs, schematics and captures |
-| [ESP32 wiring](hardware/esp32/wiring.md) | Connector map, electrical checks, bring-up order and replacement board goals |
+| [Interface decision](hardware/esp32/wiring.md) | Candidate approaches and evidence required before choosing one |
 | [Power](hardware/power/README.md) and [mechanical](hardware/mechanical/README.md) | UPS and enclosure test plans |
 | [Scripts](scripts/README.md) and [deployment tasks](TODO.md) | Current preparation tooling and outstanding target work |
 
 ## References and acknowledgments
 
-[BlueSyncLine](https://bluesyncline.gitlab.io/furby/index.html) documents the original firmware. The [Arduino conversion guide](https://duino4projects.com/control-furby-arduino-microcontroller/) provides the starting contact map. [Espressif’s hardware guidance](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html) covers the proposed S3 interface. Apparat provides the local dictation design.
+The [research catalogue](research/related-projects.md) credits the builders, schematic authors and firmware researchers behind the comparison. Apparat provides the local dictation design.

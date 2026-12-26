@@ -1,5 +1,5 @@
 # Original hardware records
 
-Keep [pinout.csv](pinout.csv) as the unverified reference template. For each board revision, copy it under a revision-specific directory. Add the actual connector designation, ESP board and GPIO, measured voltages, polarity, pull resistors and conditioning circuit. Blank fields are unknown. Mark a row verified only with a link to evidence for that revision and note any disagreement with the [published map](../esp32/wiring.md).
+[pinout.csv](pinout.csv) is an empty observation template. Copy it into a separate directory per specimen and revision. Use local contact IDs from annotated photographs. Record observations before matching them to [external claims](../../research/pinout-comparison.md). Leave unknown fields empty. Keep prospective ESP32 assignments out of measurement records.
 
-Store annotated front and back images in `photographs/`, traced circuits in `schematics/` and captures in `logic-captures/` within that directory. Include probe reference, supply conditions, sample rate, channel labels and the action that produced each capture.
+Store annotated images in `photographs/`, circuit traces in `schematics/` and raw captures in `logic-captures/`. Link each row to its evidence. Record probe reference, instrument settings, supply conditions, sample rate, channel labels and the event observed. Use one row per contact and operating state. Only mark a finding verified for the specimen and conditions actually tested.

@@ -1,0 +1,1 @@
+Added [Technic wrist mount](../hardware/mechanical/technic-baseplate.md) to the README roadmap. Local links and preparation passed. Measure the actual wrist, chassis, payload and center of mass before CAD work.
