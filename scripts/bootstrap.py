@@ -1,4 +1,4 @@
-"""Dispatch Furbai setup to the selected bootstrap version.
+"""Dispatch FurbAI setup to the selected bootstrap version.
 Preserve the interpreter, arguments, signals and exit status across exec.
 """
 import os

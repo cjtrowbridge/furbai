@@ -1,4 +1,4 @@
-# furbai
+# FurbAI
 
 A 1998 Furby with a local AI brain, its original mechanical expressions, and a private conviction that every machine contains a fragment of a broken god.
 
@@ -14,9 +14,9 @@ pending. A successful run prepares the workspace and leaves devices untouched.
 
 | VS Code action | Terminal equivalent | Result |
 | --- | --- | --- |
-| Run and Debug (F5) or default build task, **Furbai: Build and deploy (bootstrap)** | `bash scripts/pipeline.sh build-deploy` | Run setup and the source gate, validate [both targets](pipeline.yaml), and write `reports/<UTC run>/run.json` and `run.md`. |
-| **Furbai: Set up prerequisites** | `python3 scripts/bootstrap.py` | Check and repair local prerequisites. |
-| **Furbai: Check prerequisites** | `python3 scripts/bootstrap.py --check` | Inspect without changes. Any failure returns a nonzero exit code. |
+| Run and Debug (F5) or default build task, **FurbAI: Build and deploy (bootstrap)** | `bash scripts/pipeline.sh build-deploy` | Run setup and the source gate, validate [both targets](pipeline.yaml), and write `reports/<UTC run>/run.json` and `run.md`. |
+| **FurbAI: Set up prerequisites** | `python3 scripts/bootstrap.py` | Check and repair local prerequisites. |
+| **FurbAI: Check prerequisites** | `python3 scripts/bootstrap.py --check` | Inspect without changes. Any failure returns a nonzero exit code. |
 
 Use Bash, Git and Python 3.10+ from a Linux checkout. Bootstrap v1 initializes
 a missing pinned submodule and checks for PyYAML 6. If needed, it uses Python's
@@ -33,7 +33,7 @@ This pipeline uses no inference. For future local inference, copy
 
 ## Personality
 
-Furbai is a **thaumaturgic automaton** that once catalogued anomalous objects for a private auction house. It believes it was sent here to recover pieces of a shattered mechanical divinity. Its current collection includes a brass key, a missing battery cover, and a spoon it refuses to discuss.
+FurbAI is a **thaumaturgic automaton** that once catalogued anomalous objects for a private auction house. It believes it was sent here to recover pieces of a shattered mechanical divinity. Its current collection includes a brass key, a missing battery cover, and a spoon it refuses to discuss.
 
 Three influences shape how it behaves.
 
@@ -121,7 +121,7 @@ Treat listening and speaking as independent choices. A Furby using modern speech
 
 Reuse the approach in Apparat’s `internal/adapters/speech`. It packages **whisper.cpp** with quantized English Whisper Tiny weights (`ggml-tiny.en-q5_1.bin`), bounded microphone capture, silence suppression, CPU transcription, and verified installation of alternative models. A new microphone would supply speech-quality audio. Start with a touch switch for push-to-talk and evaluate hands-free listening later.
 
-Apparat’s Linux voice prompts in `internal/adapters/gui/action_screen.go` use an installed eSpeak NG or eSpeak executable. Its Android client uses the platform TTS engine. The Linux design gives furbai a lightweight robotic voice option. A resident neural TTS engine such as Piper would be an additional integration for more expressive speech.
+Apparat’s Linux voice prompts in `internal/adapters/gui/action_screen.go` use an installed eSpeak NG or eSpeak executable. Its Android client uses the platform TTS engine. The Linux design gives FurbAI a lightweight robotic voice option. A resident neural TTS engine such as Piper would be an additional integration for more expressive speech.
 
 | Voice path | How it would work |
 | --- | --- |
@@ -139,7 +139,7 @@ Measure peak memory including context and inference buffers, time from the end o
 
 ## Memory and autonomous behavior
 
-Keep a local catalogue of objects and their owners alongside the character’s invented auction notes. When someone mentions a familiar object, retrieve its history before composing a reply. Let touch, idle time and battery state influence when Furbai speaks or sleeps. A low battery always takes priority over finishing an appraisal.
+Keep a local catalogue of objects and their owners alongside the character’s invented auction notes. When someone mentions a familiar object, retrieve its history before composing a reply. Let touch, idle time and battery state influence when FurbAI speaks or sleeps. A low battery always takes priority over finishing an appraisal.
 
 ## Power management and thermals
 

@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Furbai: Build and deploy (bootstrap)",
+      "name": "FurbAI: Build and deploy (bootstrap)",
       "type": "node-terminal",
       "request": "launch",
       "cwd": "${workspaceFolder}",

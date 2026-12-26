@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Furbai: Build and deploy (bootstrap)",
+      "label": "FurbAI: Build and deploy (bootstrap)",
       "type": "process",
       "command": "bash",
       "args": [
@@ -19,7 +19,7 @@
       }
     },
     {
-      "label": "Furbai: Set up prerequisites",
+      "label": "FurbAI: Set up prerequisites",
       "type": "process",
       "command": "bash",
       "args": [
@@ -32,7 +32,7 @@
       "problemMatcher": []
     },
     {
-      "label": "Furbai: Check prerequisites",
+      "label": "FurbAI: Check prerequisites",
       "type": "process",
       "command": "bash",
       "args": [

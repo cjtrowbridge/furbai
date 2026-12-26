@@ -1,4 +1,4 @@
-"""Check or prepare the local Linux environment for Furbai.
+"""Check or prepare the local Linux environment for FurbAI.
 Use Git to initialize a missing pin and install the staged hook.
 Install PyYAML only in an ignored virtual environment if unavailable.
 """

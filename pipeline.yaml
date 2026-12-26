@@ -1,4 +1,4 @@
-# Furbai host contract, read by scripts/pipeline.py
+# FurbAI host contract, read by scripts/pipeline.py
 pipeline: build-deploy
 mode: bootstrap
 targets:

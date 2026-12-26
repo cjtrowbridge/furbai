@@ -1,4 +1,4 @@
-"""Prepare both Furbai targets without building or accessing devices.
+"""Prepare both FurbAI targets without building or accessing devices.
 Run host setup before reading configuration or checking source. Persist
 non-secret progress and terminal outcomes as JSON and Markdown.
 """
@@ -31,7 +31,7 @@ def main():
         data = dict(run=run_id, status=status, events=events)
         (folder / "run.json").write_text(json.dumps(data, indent=2) + "\n")
         narrative = "\n".join(f"- {event}" for event in events)
-        (folder / "run.md").write_text(f"# Furbai {run_id} ({status})\n\n{narrative}\n")
+        (folder / "run.md").write_text(f"# FurbAI {run_id} ({status})\n\n{narrative}\n")
 
     folder.mkdir(parents=True)
     try:

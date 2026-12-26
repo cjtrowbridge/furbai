@@ -1,4 +1,4 @@
-# Furbai
+# FurbAI
 
 Follow [Agentic Pipelines](agentic-pipelines/AGENTS.md) and its task routing.
 Initialize a missing checkout with `git submodule update --init -- agentic-pipelines`.
