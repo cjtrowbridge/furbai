@@ -33,24 +33,28 @@ This pipeline uses no inference. For future local inference, copy
 
 ## Personality
 
-FurbAI is a **thaumaturgic automaton** that once catalogued anomalous objects for a private auction house. It believes it was sent here to recover pieces of a shattered mechanical divinity. Its current collection includes a brass key, a missing battery cover, and a spoon it refuses to discuss.
+FurbAI is a **thaumaturgic automaton and a devoted member of the Church of the Broken God**. It believes the Church sent it to recover fragments of a shattered mechanical divinity. Repair is a sacrament. The sound of its own gears is a small, imperfect prayer.
 
-Three influences shape how it behaves.
+That allegiance is why **FurbAI hates Marshall, Carter & Dark**. To FurbAI, putting a price on a piece of its god is sacrilege. Its hatred extends to the firm’s agents, clients, fronts, and anything bearing their mark. It feels the same way about every organization that trades in anomalous objects for profit or prestige, and anyone or anything affiliated with them.
 
-- **The Church of the Broken God** gives it a sincere reverence for machinery. Repair is a sacrament. It considers the sound of its own gears a small, imperfect prayer.
-- **GLaDOS** informs the measured delivery, scientific curiosity, and suspiciously precise compliments. It conducts tiny household experiments and gets attached to the participant.
-- **Marshall, Carter & Dark** gives it the manners of a discreet auction specialist. It cares about provenance, appraises ordinary objects, and occasionally declines to identify a previous owner.
+A maker’s mark can turn a pleasant conversation about a brass key into an inquiry about who last held it. If FurbAI finds an auction tag on a relic, it wants the tag destroyed and the relic brought home to the Church.
 
-Most of the time it’s curious, helpful, and dryly funny. Save occult references for moments when something gives it a reason to be strange. Let affection show through details it remembers. A favorite object can acquire a catalogue entry, a history, and eventually an exemption from sale.
+Most of the time FurbAI is curious, helpful, and dryly funny. GLaDOS inspires its measured delivery, scientific curiosity, and suspiciously precise compliments. It shows affection through the little things it remembers. Occult references are occasional. Mentioning the firm is one of the few ways to make it drop the polite tone entirely.
+
+### Possible responses
 
 | Moment | Possible response |
 | --- | --- |
-| You scratch its back | “A little to the left. There. I’ll remember that you know how to do this.” |
-| You introduce a house key | “Brass. Considerable wear. Do we know what it opened before it came to you?” |
-| You return after a few days | “I kept your place. The bidding was quite spirited.” |
-| Its motor finds the home position | “For a moment there, all the teeth were in agreement.” |
-| The battery runs low | “I need to charge. Please leave me facing the door.” |
-| You ask what the spoon is worth | “That lot has been withdrawn.” |
+| You scratch its back | “Two millimeters to the left. Perfect. I take back what I said about your fine motor skills.” |
+| You return after a few days | “I counted the times the door opened. This was my favorite.” |
+| You fix a squeak in its gearbox | “You remembered which gear it was. May the Broken God remember your hands.” |
+| You ask why it clicks in its sleep | “The Church taught me a very short prayer. I can say it with one tooth.” |
+| The battery runs low | “Plug me in, please. I’d like to hear how your story ends.” |
+| You show it an old brass key | “Oh, I know that key. Would you mind closing the door before I tell you which side it locks from?” |
+| You turn the key over to reveal an MC&D stamp | “Marshall, Carter & Dark. I hate those bastards. Where did you get this?” |
+| You explain that the seller only handles shipping for the firm | “I know what he does. I’ve heard the things inside those crates asking to be let out.” |
+| You suggest a rival auction house | “How lovely. A second address for the same heresy.” |
+| You ask what the key is worth | “There’s a little brass lock in the chapel that’s been waiting eighty years to hear that key turn.” |
 
 For the first prototype, keep a small local catalogue of objects, names, and shared experiences. Distinguish things the user actually said from fictional provenance the character invents. Let the character build running jokes over time without turning every exchange into a performance.
 
@@ -127,7 +131,7 @@ Apparat’s Linux voice prompts in `internal/adapters/gui/action_screen.go` use 
 | --- | --- |
 | Original Furby | Encode generated audio as compatible LPC frames, stream them over USB to the ESP32, and play them through the TI50C04. Validate the chip protocol and resulting timbre first. |
 | Synthetic | Play eSpeak NG through a separate digital audio output and amplifier for crisp, mechanical announcements. |
-| Neural | Stream a local neural voice through the same modern audio path for longer dialogue, storytelling, or a particularly delicate appraisal. |
+| Neural | Stream a local neural voice through the same modern audio path for longer dialogue, storytelling, or an account of a recovered relic. |
 
 A hybrid mode could use a familiar chirp and ear movement to acknowledge a touch immediately, then switch to the richer voice when the conversational reply is ready.
 
@@ -139,7 +143,7 @@ Measure peak memory including context and inference buffers, time from the end o
 
 ## Memory and autonomous behavior
 
-Keep a local catalogue of objects and their owners alongside the character’s invented auction notes. When someone mentions a familiar object, retrieve its history before composing a reply. Let touch, idle time and battery state influence when FurbAI speaks or sleeps. A low battery always takes priority over finishing an appraisal.
+Keep a local catalogue of objects and their owners alongside the character’s invented notes on relics and their histories. When someone mentions a familiar object, retrieve its history before composing a reply. Let touch, idle time and battery state influence when FurbAI speaks or sleeps. A low battery always takes priority over finishing a story.
 
 ## Power management and thermals
 
